@@ -300,7 +300,12 @@ class PriceFetcher {
             metrics.high_7d,
             metrics.low_7d,
             metrics.range_7d,
-            metrics.change_7d
+            metrics.change_7d,
+            metrics.volatility_5m,
+            metrics.volatility_1h,
+            metrics.volatility_6h,
+            metrics.volatility_24h,
+            metrics.volatility_7d
           );
           console.log(`Saved ${symbol} to database with buffer metrics`);
         } catch (error) {

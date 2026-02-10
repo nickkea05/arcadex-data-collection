@@ -124,8 +124,9 @@ class VolatilityTracker {
     const stdDev = Math.sqrt(variance);
 
     // Annualize: multiply by √(periods per year)
+    const returnIntervalMs = 5000; 
     const msPerYear = 365 * 24 * 60 * 60 * 1000;
-    const periodsPerYear = msPerYear / this.timeframeMs;
+    const periodsPerYear = msPerYear / returnIntervalMs;
     const annualizedVol = stdDev * Math.sqrt(periodsPerYear);
 
     // Return as percentage

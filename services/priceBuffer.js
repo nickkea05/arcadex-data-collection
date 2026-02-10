@@ -140,6 +140,32 @@ class PriceBuffer {
   getPrices() {
     return this.prices;
   }
+
+  /**
+   * Calculate 7-day price change percentage
+   * @returns {number|null} - Percentage change, or null if insufficient data
+   */
+  getChange7d() {
+    const sevenDaysMs = TIMEFRAMES.SEVEN_DAYS;
+    const now = Date.now();
+    const cutoff = now - sevenDaysMs;
+
+    // Filter prices within 7-day window
+    const relevantPrices = this.prices.filter(p => p.timestamp >= cutoff);
+
+    if (relevantPrices.length < 2) return null;
+
+    // Get oldest and newest prices in the window
+    const oldestPrice = relevantPrices[0].price;
+    const newestPrice = relevantPrices[relevantPrices.length - 1].price;
+
+    if (!oldestPrice || oldestPrice === 0) return null;
+
+    // Calculate percentage change: ((new - old) / old) * 100
+    const change = ((newestPrice - oldestPrice) / oldestPrice) * 100;
+
+    return change;
+  }
 }
 
 export default PriceBuffer;
